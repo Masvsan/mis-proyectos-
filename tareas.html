@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de tareas</title>
+</head>
+<body>
+
+<h1>Lista de tareas</h1>
+
+<input type="text" id="tareaInput" placeholder="Escribe una tarea">
+<button onclick="agregarTarea()">Agregar</button>
+
+<ul id="listaTareas"></ul>
+
+<script>
+function agregarTarea() {
+    let input = document.getElementById("tareaInput");
+    let tarea = input.value;
+
+    if (tarea === "") {
+        alert("Escribe una tarea");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.textContent = tarea;
+
+    // Botón eliminar
+    let btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    btnEliminar.onclick = function() {
+        li.remove();
+    };
+
+    // Marcar como completada
+    li.onclick = function() {
+        li.style.textDecoration = "line-through";
+    };
+
+    li.appendChild(btnEliminar);
+    document.getElementById("listaTareas").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

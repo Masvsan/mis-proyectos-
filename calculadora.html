@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora basica</title>
+</head>
+<body>
+    <h1>Calculadora basica</h1>
+    <input type="number" id="num1" placeholder="Número 1">
+    <input type="number" id="num2" placeholder="Número 2">
+    <br><br>
+    <select id="operacion">
+        <!-- Corregido: 'option' en lugar de 'opcion' -->
+        <option value="sumar">Sumar</option>
+        <option value="restar">Restar</option>
+        <option value="multiplicar">Multiplicar</option>
+        <option value="dividir">Dividir</option>
+    </select>
+    <br><br>
+    <button onclick="calcular()">Calcular</button>
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            // Corregido: 'Number' con N mayúscula
+            let n1 = Number(document.getElementById("num1").value);
+            let n2 = Number(document.getElementById("num2").value);
+            let op = document.getElementById("operacion").value;
+            let res;
+
+            if (op === "sumar") {
+                res = n1 + n2;
+            } else if (op === "restar") {
+                res = n1 - n2;
+            } else if (op === "multiplicar") {
+                res = n1 * n2;
+            } else if (op === "dividir") {
+                if (n2 === 0) {
+                    res = "No se puede dividir entre 0";
+                } else {
+                    res = n1 / n2;
+                }
+            }
+            
+            document.getElementById("resultado").innerText = "Resultado: " + res;
+        }
+    </script>
+</body>
+</html>
